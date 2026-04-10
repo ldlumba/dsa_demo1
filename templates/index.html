@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Attendance</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .in { background: #22c55e; }
+        .out { background: #ef4444; }
+
+        #response {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="card">
+    <h2>Faculty Attendance</h2>
+
+    <input type="text" id="teacher_id" placeholder="Enter Teacher ID">
+
+    <button class="in" onclick="logTime('IN')">Time In</button>
+    <button class="out" onclick="logTime('OUT')">Time Out</button>
+
+    <p id="response"></p>
+</div>
+
+<script>
+async function logTime(action) {
+    const teacher_id = document.getElementById("teacher_id").value;
+
+    const res = await fetch("/time", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ teacher_id, action })
+    });
+
+    let data;
+
+    try {
+        data = await res.json();
+    } catch {
+        document.getElementById("response").innerText = "Server error";
+        return;
+    }
+
+    if (!res.ok) {
+        document.getElementById("response").innerText = data.error;
+    } else {
+        document.getElementById("response").innerText = "Recorded successfully";
+    }
+}
+</script>
+</body>
+</html>

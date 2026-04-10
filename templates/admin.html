@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1e293b;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #334155;
+            text-align: center;
+        }
+
+        th {
+            background: #334155;
+        }
+
+        .valid { color: #22c55e; }
+        .tampered { color: #ef4444; }
+    </style>
+</head>
+
+<body>
+<h2>Admin Dashboard</h2>
+
+<button onclick="loadData()">Refresh</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Teacher</th>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Action</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody id="table"></tbody>
+</table>
+
+<script>
+async function loadData() {
+    const res = await fetch("/verify");
+    const data = await res.json();
+
+    const table = document.getElementById("table");
+    table.innerHTML = "";
+
+    data.forEach(row => {
+        table.innerHTML += `
+        <tr>
+            <td>${row.id}</td>
+            <td>${row.teacher_id}</td>
+            <td>${row.name}</td>
+            <td>${row.date}</td>
+            <td>${row.time}</td>
+            <td>${row.action}</td>
+            <td class="${row.valid ? 'valid' : 'tampered'}">
+                ${row.valid ? 'Valid' : 'Tampered'}
+            </td>
+        </tr>`;
+    });
+}
+</script>
+</body>
+</html>
